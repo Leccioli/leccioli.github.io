@@ -207,3 +207,11 @@ Com `align-self: start` ela sobe para o alto da coluna.
 
 ### Máscara para o papel rasgado
 A borda picotada é um `mask` com `conic-gradient` repetido a cada 24 px. Não precisa de imagem.
+
+### `100vw` conta a barra de rolagem
+A faixa amarela usava `50vw` para ir de ponta a ponta. No Windows a barra ocupa 15 px, e a página ficava mais larga que a tela.
+Agora cada seção já ocupa a largura toda e a margem fica no `padding`. Meu teste não via o erro porque o navegador automático esconde a barra.
+
+### Open Graph
+As tags `og:` montam o cartão que aparece quando alguém cola o link no LinkedIn ou no WhatsApp.
+A imagem tem 1200 x 630 e precisa do endereço completo, com `https://`.

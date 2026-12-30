@@ -4,6 +4,7 @@ import re
 from pathlib import Path
 
 import pytest
+from PIL import Image
 
 import content
 from app import app
@@ -161,6 +162,33 @@ def test_accessibility_basics(client, page):
     assert levels.count(1) == 1
     for before, after in zip(levels, levels[1:]):
         assert after <= before + 1, "a hierarquia de títulos pulou um nível"
+
+
+@pytest.mark.parametrize("page, lang", [("/", "en"), ("/pt/", "pt")])
+def test_sharing_card(client, page, lang):
+    """O que LinkedIn e WhatsApp leem para montar o cartão do link."""
+    html = client.get(page).text
+    tags = dict(re.findall(r'<meta property="og:([\w:]+)" content="([^"]+)">', html))
+    assert translate(content.PROFILE["role"], lang) in tags["title"]
+    assert translate(content.PROFILE["focus"], lang) in tags["description"]
+    assert tags["url"] == content.SITE_URL + page
+    assert tags["locale"] == {"en": "en_US", "pt": "pt_BR"}[lang]
+
+    # O endereço da imagem precisa ser completo, com https.
+    path = tags["image"].removeprefix(content.SITE_URL)
+    assert path == f"/static/og/{lang}.jpg"
+    file = Path(app.root_path, path.lstrip("/"))
+    with Image.open(file) as image:
+        assert image.size == (1200, 630)
+        assert (tags["image:width"], tags["image:height"]) == ("1200", "630")
+        assert not image.getexif()
+    assert file.stat().st_size <= 300 * 1024
+
+
+def test_no_full_width_in_vw():
+    """100vw conta a barra de rolagem: a página fica mais larga que a tela e rola de lado."""
+    css = Path(app.static_folder, "css", "style.css").read_text(encoding="utf-8")
+    assert not re.search(r"\b(50|100)vw", css)
 
 
 def contrast(first, second):

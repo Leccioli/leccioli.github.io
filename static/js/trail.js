@@ -64,10 +64,9 @@
 
   // Lista de pontos pelos quais a linha passa, sempre na horizontal ou na vertical.
   function route() {
-    const width = main.clientWidth;
-    const margin = (document.documentElement.clientWidth - width) / 2;
-    const gutter = Math.min(28, margin / 2);
-    const left = -gutter;
+    // A linha desce na margem, à esquerda do texto.
+    const margin = parseFloat(getComputedStyle(name.closest(".hero")).paddingLeft);
+    const left = margin - Math.min(28, margin / 2);
     const top = (id) => place(document.getElementById(id)).y;
 
     const firstLine = parseFloat(getComputedStyle(name).lineHeight);

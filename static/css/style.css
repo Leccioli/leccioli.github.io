@@ -40,7 +40,6 @@ body {
   background: var(--bg);
   color: var(--ink);
   font: 1.0625rem/1.6 var(--body);
-  overflow-x: clip;
 }
 h1, h2, h3 { font-family: var(--display); letter-spacing: -.06em; line-height: 1.2; text-wrap: balance; margin: 0; }
 h2 { font-size: clamp(1.5rem, 3.6vw, 2.2rem); font-weight: 800; margin-bottom: 2rem; }
@@ -53,7 +52,9 @@ a:hover { color: var(--accent); }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 3px; }
 [hidden] { display: none !important; }
 
-main, .footer { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+/* Cada seção vai de ponta a ponta e a margem fica no padding. Assim a faixa amarela
+   não precisa de vw, que conta a barra de rolagem e fazia a página rolar de lado. */
+main > section, main > article, .footer { padding-inline: max(1.25rem, (100% - 68rem) / 2); }
 /* Camadas: faixa amarela (-2), linha (-1), conteúdo. */
 main { position: relative; isolation: isolate; }
 main:focus { outline: none; }
@@ -96,7 +97,7 @@ main > section { position: relative; padding-block: clamp(3rem, 7vw, 5rem); }
 
 /* ---------- Topo ---------- */
 /* Faixa amarela de ponta a ponta, com a borda picotada do recibo. */
-.hero::before, .contact::before { content: ""; position: absolute; inset: -2px calc(50% - 50vw) 0; z-index: -2; background: var(--roll); }
+.hero::before, .contact::before { content: ""; position: absolute; inset: -2px 0 0; z-index: -2; background: var(--roll); }
 .hero::before { mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 24px 100%; }
 .contact::before { mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / 24px 100%; }
 .hero { display: grid; gap: 2.25rem; padding-block: clamp(1.5rem, 4vw, 3rem) 6rem !important; }
@@ -121,7 +122,7 @@ main > section { position: relative; padding-block: clamp(3rem, 7vw, 5rem); }
   .menu-button[aria-expanded="true"] ~ .sections { display: flex; }
   .sections a { padding-block: .55rem; }
   .portrait { order: -1; width: 9.5rem; margin-left: 1rem; }
-  .hero-text { padding-left: 1rem; }
+  .hero-text, .trips h2 { padding-left: 1rem; }
   .in { animation: none; }
 }
 
@@ -210,9 +211,9 @@ main > section { position: relative; padding-block: clamp(3rem, 7vw, 5rem); }
 .contact .links { margin-top: 1rem; font-size: 1.3rem; }
 .contact .meta, .contact p { color: var(--ink); }
 .footer { position: relative; padding-block: 1rem 2rem; font-size: .95rem; }
-.footer::before { content: ""; position: absolute; inset: -1px calc(50% - 50vw) 0; z-index: -1; background: var(--roll); }
+.footer::before { content: ""; position: absolute; inset: -1px 0 0; z-index: -1; background: var(--roll); }
 
-main > article.study, main > section.study { max-width: 44rem; padding-block: 3rem; margin-inline: auto; }
+main > article.study, main > section.study { max-width: 46.5rem; padding: 3rem 1.25rem; margin-inline: auto; }
 .study h1 { font-size: clamp(1.7rem, 4.6vw, 2.6rem); font-weight: 800; letter-spacing: -.07em; margin-block: 1rem; }
 .study > section { margin-top: 2.5rem; }
 .study > section h2 { font-size: 1.3rem; margin-bottom: .6rem; }
