@@ -215,3 +215,14 @@ Agora cada seção já ocupa a largura toda e a margem fica no `padding`. Meu te
 ### Open Graph
 As tags `og:` montam o cartão que aparece quando alguém cola o link no LinkedIn ou no WhatsApp.
 A imagem tem 1200 x 630 e precisa do endereço completo, com `https://`.
+
+### Sitemap e robots.txt
+O `robots.txt` diz ao buscador onde está o `sitemap.xml`, e o sitemap lista cada página e a versão dela no outro idioma.
+São rotas do Flask como as outras: só muda o `mimetype`, que avisa ao navegador que a resposta não é HTML.
+
+### Função no lugar de código repetido
+O endereço nos dois idiomas era montado em dois lugares, e o sitemap seria o terceiro e o quarto. Virou `both_languages()`.
+O `**values` repassa o que a rota precisar, como o `slug` do estudo de caso.
+
+### Cuidado com `.items` no Jinja
+Em `skill.items`, o Jinja encontra o método `items()` do dicionário antes da chave "items". Por isso a chave se chama `list`.

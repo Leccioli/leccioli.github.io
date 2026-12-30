@@ -72,6 +72,18 @@
   {% endif %}
 </section>
 
+<section id="skills">
+  <h2 class="reveal">{{ t(ui.skills) }}</h2>
+  <dl class="skills reveal">
+    {% for skill in skills %}
+    <div>
+      <dt>{{ t(skill.title) }}</dt>
+      <dd>{{ t(skill.list) }}</dd>
+    </div>
+    {% endfor %}
+  </dl>
+</section>
+
 <section id="timeline">
   <h2 class="reveal">{{ t(ui.timeline) }}</h2>
   {# Os botões começam escondidos: só aparecem se o JavaScript funcionar. #}
@@ -97,7 +109,10 @@
         {% endif %}
         {% with links = item.links %}{% include "_links.html" %}{% endwith %}
         {% if has_photo(item.photo) %}
-        <img src="{{ url_for('static', filename='img/' ~ item.photo) }}" alt="{{ t(item.title) }}, {{ t(item.org) }}" loading="lazy">
+        <figure>
+          <img src="{{ url_for('static', filename='img/' ~ item.photo) }}" alt="{{ t(item.title) }}, {{ t(item.photo_caption or item.org) }}" loading="lazy">
+          {% if item.photo_caption %}<figcaption class="meta">{{ t(item.photo_caption) }}</figcaption>{% endif %}
+        </figure>
         {% endif %}
       </div>
     </li>

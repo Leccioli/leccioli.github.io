@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from flask import Flask, abort, render_template, url_for
+from flask import Flask, Response, abort, render_template, url_for
 
 import content
 from helpers import find_by_slug, format_period, photo_exists, sort_timeline, translate
@@ -21,6 +21,11 @@ def cv_url(lang):
     if Path(app.static_folder, "cv", name).is_file():
         return url_for("static", filename=f"cv/{name}")
     return None
+
+
+def both_languages(endpoint, **values):
+    """O endereço da mesma página em cada idioma."""
+    return {code: url_for(endpoint, lang=code, **values) for code in ("en", "pt")}
 
 
 def page_context(lang):
@@ -43,7 +48,7 @@ def page_context(lang):
         "site_url": content.SITE_URL,
         "has_photo": lambda name: photo_exists(app.static_folder, name),
         # Páginas com tradução trocam este valor pelo próprio endereço.
-        "language_urls": {code: url_for("home", lang=code) for code in ("en", "pt")},
+        "language_urls": both_languages("home"),
     }
 
 
@@ -56,6 +61,7 @@ def home(lang):
         **page_context(lang),
         trips=content.TRIPS,
         projects=visible(content.PROJECTS),
+        skills=content.SKILLS,
         case_studies=visible(content.CASE_STUDIES),
         timeline=sort_timeline(visible(content.TIMELINE)),
         categories=content.CATEGORIES,
@@ -75,10 +81,23 @@ def case_study(slug, lang):
         abort(404)
 
     context = page_context(lang)
-    context["language_urls"] = {
-        code: url_for("case_study", slug=slug, lang=code) for code in ("en", "pt")
-    }
+    context["language_urls"] = both_languages("case_study", slug=slug)
     return render_template("case_study.html", **context, study=study)
+
+
+# Para os buscadores: o robots.txt aponta para o sitemap, que lista as páginas.
+@app.route("/sitemap.xml")
+def sitemap():
+    pages = [both_languages("home")]
+    pages += [both_languages("case_study", slug=s["slug"]) for s in visible(content.CASE_STUDIES)]
+    xml = render_template("sitemap.xml", pages=pages, site_url=content.SITE_URL)
+    return Response(xml, mimetype="text/xml")
+
+
+@app.route("/robots.txt")
+def robots():
+    text = f"User-agent: *\nAllow: /\nSitemap: {content.SITE_URL}/sitemap.xml\n"
+    return Response(text, mimetype="text/plain")
 
 
 # O GitHub Pages mostra este arquivo quando o endereço não existe.

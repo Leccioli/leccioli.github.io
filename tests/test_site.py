@@ -220,3 +220,19 @@ def test_trips_say_what_they_were(client, page):
     lang = "pt" if page == "/pt/" else "en"
     for trip in content.TRIPS:
         assert translate(trip["what"], lang) in html
+
+
+@pytest.mark.parametrize("page, lang", [("/", "en"), ("/pt/", "pt")])
+def test_skills_and_email_are_written_out(client, page, lang):
+    html = client.get(page).text
+    for skill in content.SKILLS:
+        assert translate(skill["list"], lang) in html
+    assert re.search(r'href="mailto:([^"]+)">\1</a>', html), "o e-mail precisa estar escrito"
+
+
+def test_search_engines_find_every_page(client):
+    assert f"Sitemap: {content.SITE_URL}/sitemap.xml" in client.get("/robots.txt").text
+    pages = re.findall(r"<loc>([^<]+)</loc>", client.get("/sitemap.xml").text)
+    assert [page.removeprefix(content.SITE_URL) for page in pages] == PAGES
+    for page in PAGES:
+        assert client.get(page).status_code == 200

@@ -37,7 +37,8 @@ PROFILE = {
     "links": [
         {"label": "LinkedIn", "url": "https://www.linkedin.com/in/vinicius-leccioli/"},
         {"label": "GitHub", "url": "https://github.com/Leccioli"},
-        {"label": "Email", "url": "mailto:viniciusleccioli@hotmail.com"},
+        # O endereço escrito serve para quem prefere copiar.
+        {"label": "viniciusleccioli@hotmail.com", "url": "mailto:viniciusleccioli@hotmail.com"},
     ],
 }
 
@@ -211,10 +212,30 @@ PROJECTS = [
         },
         "org": {"en": "Personal project", "pt": "Projeto pessoal"},
         "summary": {
-            "en": "A personal finance app that works on the device itself.",
-            "pt": "Um app de finanças pessoais que funciona no próprio aparelho.",
+            "en": "A personal finance web app that keeps the data on the device itself.",
+            "pt": "Um app web de finanças pessoais que guarda os dados no próprio aparelho.",
         },
-        "tags": [{"en": "On-device", "pt": "No aparelho"}],
+        "points": [
+            {
+                "en": "Cannot send data over the network: its Content Security Policy blocks "
+                      "requests made by the page.",
+                "pt": "Não envia dados pela rede: a política de segurança da página (CSP) "
+                      "bloqueia as requisições.",
+            },
+            {
+                "en": "Compares card statements (PDF or CSV) with your records, all on the device.",
+                "pt": "Compara a fatura do cartão (PDF ou CSV) com os seus registros, no próprio aparelho.",
+            },
+            {
+                "en": "Installs on the phone and works offline.",
+                "pt": "Pode ser instalado no celular e funciona offline.",
+            },
+            {
+                "en": "Developed with AI assistance.",
+                "pt": "Desenvolvido com apoio de IA.",
+            },
+        ],
+        "tags": ["JavaScript", "PWA", "CSP"],
         "links": [
             {
                 "label": {"en": "Open Extrato (in Portuguese)", "pt": "Abrir o Extrato"},
@@ -225,6 +246,31 @@ PROJECTS = [
                 "url": "https://github.com/Leccioli/extrato_app",
             },
         ],
+    },
+]
+
+# As mesmas três linhas do CV. Ao mudar aqui, mude também no PDF.
+SKILLS = [
+    {
+        "title": {"en": "Mobile", "pt": "Mobile"},
+        "list": {
+            "en": "Flutter, Dart, MVVM, DDD, BLoC/Cubit, NFC, payment integrations",
+            "pt": "Flutter, Dart, MVVM, DDD, BLoC/Cubit, NFC, integração de pagamentos",
+        },
+    },
+    {
+        "title": {"en": "Security", "pt": "Segurança"},
+        "list": {
+            "en": "OWASP Top 10, OWASP MASVS, access control, safe logging",
+            "pt": "OWASP Top 10, OWASP MASVS, controle de acesso, proteção de dados em logs",
+        },
+    },
+    {
+        "title": {"en": "Engineering", "pt": "Engenharia"},
+        "list": {
+            "en": "REST APIs, Git, Azure DevOps, CI/CD, automated tests, Datadog, Crashlytics",
+            "pt": "APIs REST, Git, Azure DevOps, CI/CD, testes automatizados, Datadog, Crashlytics",
+        },
     },
 ]
 
@@ -370,12 +416,34 @@ TIMELINE = [
     },
     {
         "category": "work",
+        "start": "2022-06",
+        "end": "2022-10",
+        "highlight": True,
+        "title": {
+            "en": "Governance and Internal Controls Intern",
+            "pt": "Estagiário de governança e controles internos",
+        },
+        "org": {
+            "en": "PROOF, a cybersecurity company",
+            "pt": "PROOF, empresa de cibersegurança",
+        },
+        "points": [
+            {
+                "en": "Coordinated communication between the Red Team, who test security by "
+                      "simulating attacks, and clients.",
+                "pt": "Coordenei a comunicação entre o Red Team, que testa a segurança simulando "
+                      "ataques, e os clientes.",
+            }
+        ],
+    },
+    {
+        "category": "work",
         "start": "2020-10",
         "end": "2024-05",
         "title": {"en": "Earlier experience", "pt": "Experiências anteriores"},
         "org": {
-            "en": "Marketing, finance, governance and real estate",
-            "pt": "Marketing, finanças, governança e imóveis",
+            "en": "Marketing, finance and real estate",
+            "pt": "Marketing, finanças e imóveis",
         },
         "points": [
             {
@@ -385,10 +453,6 @@ TIMELINE = [
             {
                 "en": "Leccioli Mídias: digital consulting, self-employed (2022–2023).",
                 "pt": "Leccioli Mídias: consultoria digital, autônomo (2022–2023).",
-            },
-            {
-                "en": "PROOF: internship in governance and internal controls (2022).",
-                "pt": "PROOF: estágio em governança e controles internos (2022).",
             },
             {
                 "en": "RMR Turismo: digital marketing internship (2022).",
@@ -511,6 +575,20 @@ TIMELINE = [
         "title": "QUANTA 2018",
         "org": {"en": "Lucknow, India", "pt": "Lucknow, Índia"},
         "photo": "2018-india-quanta.webp",
+        # A foto é de antes da viagem: a legenda evita parecer que foi na Índia.
+        "photo_caption": {
+            "en": "Members of the team in 2018, before the trip",
+            "pt": "Integrantes da equipe em 2018, antes da viagem",
+        },
+        "links": [
+            {
+                "label": {
+                    "en": "O Globo newspaper: the team raises money for the trip (in Portuguese)",
+                    "pt": "O Globo: a vaquinha da equipe para a viagem",
+                },
+                "url": "https://oglobo.globo.com/rio/alunos-do-ensino-medio-fazem-vaquinha-para-arrecadar-dinheiro-ir-competicao-na-india-23141493",
+            }
+        ],
         "points": [
             {
                 "en": "International science competition for students. I was part of the Brazilian "
@@ -682,6 +760,7 @@ UI = {
     "see_projects": {"en": "See projects", "pt": "Ver projetos"},
     "see_all": {"en": "See all", "pt": "Ver tudo"},
     "see_less": {"en": "See less", "pt": "Ver menos"},
+    "skills": {"en": "Skills", "pt": "Competências"},
     "timeline": {"en": "My path", "pt": "Minha trajetória"},
     "achievements": {"en": "Achievements", "pt": "Conquistas"},
     "volunteering": {"en": "Volunteering", "pt": "Voluntariado"},
