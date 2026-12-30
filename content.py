@@ -164,7 +164,10 @@ PROJECTS = [
         "title": "Bible App",
         "layout": "wide",
         "image": "bible-app.webp",
-        "image_alt": {"en": "Bible App reading screen", "pt": "Tela de leitura do Bible App"},
+        "image_alt": {
+            "en": "Two Bible App screens: the list of chapters in Psalms and the reader open at Psalm 23",
+            "pt": "Duas telas do Bible App, em inglês: a lista de capítulos de Salmos e a leitura do Salmo 23",
+        },
         "org": {"en": "Personal project", "pt": "Projeto pessoal"},
         "summary": {
             "en": "A Bible reading app built with Flutter.",
