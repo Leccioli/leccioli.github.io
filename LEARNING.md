@@ -141,6 +141,7 @@ Se ele não carregar, a página continua inteira. Isso se chama melhoria progres
 
 ### `IntersectionObserver`
 Avisa quando um elemento entra na tela. Substitui conferir a posição de tudo a cada rolagem, que é lento.
+Eu o usava para as seções surgirem aos poucos. Depois tirei: o conteúdo aparece na hora, e a linha vermelha já dá o movimento.
 
 ### Desenhar uma linha com `stroke-dashoffset`
 O traço vira um tracejado com um único traço do tamanho da linha. O `dashoffset` empurra esse traço para fora.
@@ -159,10 +160,10 @@ Algumas pessoas passam mal com movimento e ligam essa opção no sistema. O site
 Dentro de um `for`, `loop.index0` é a posição do item. Mas um arquivo incluído com `include` não enxerga o `loop` de fora.
 
 ### Entrada em sequência
-O CSS calcula a espera com `calc(var(--i, 0) * 75ms)`, e o Jinja diz a posição de cada cartão:
+O CSS calcula a espera com `calc(var(--i, 0) * 75ms)`, e cada item do topo diz a sua posição:
 
 ```html
-<article class="project" style="--i: {{ loop.index0 }}">
+<p class="tagline in" style="--i: 3">
 ```
 
 ### Botão "ver tudo"

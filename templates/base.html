@@ -33,7 +33,7 @@
   <link rel="preload" href="{{ url_for('static', filename='fonts/' ~ font ~ '.woff2') }}" as="font" type="font/woff2" crossorigin>
   {% endfor %}
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-  {% for name in ("header", "filters", "more", "reveal", "trail") %}
+  {% for name in ("header", "filters", "more", "trail") %}
   <script src="{{ url_for('static', filename='js/' ~ name ~ '.js') }}" defer></script>
   {% endfor %}
   {% block head %}{% endblock %}

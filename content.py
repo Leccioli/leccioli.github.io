@@ -86,16 +86,16 @@ PROJECTS = [
         },
         "points": [
             {
-                "en": "Built the first version on top of the suite's self-service app, using AI "
-                      "as a development tool, with support from the tech lead and an analyst.",
-                "pt": "Construí a primeira versão sobre o app de autoatendimento da suíte, usando "
-                      "IA como ferramenta de desenvolvimento, com apoio do tech lead e de um analista.",
+                "en": "I built the first version from the self-service app we already had, with "
+                      "help from the tech lead and an analyst. I used AI during development.",
+                "pt": "Fiz a primeira versão a partir do app de autoatendimento que já tínhamos, "
+                      "com ajuda do tech lead e de um analista. Usei IA no desenvolvimento.",
             },
             {
-                "en": "Structured the full module: guest identification, reservation, payment, "
-                      "invoice and digital signature.",
-                "pt": "Estruturei o módulo completo: identificação do hóspede, reserva, pagamento, "
-                      "nota fiscal e assinatura digital.",
+                "en": "I put together the whole flow: identify the guest, find the reservation, "
+                      "pay, issue the invoice and sign.",
+                "pt": "Montei o fluxo inteiro: identificar o hóspede, achar a reserva, pagar, "
+                      "emitir a nota e assinar.",
             },
             {
                 "en": "Shown at Equipotel 2026 and now being prepared for a pilot.",
@@ -774,10 +774,9 @@ BEYOND = {
         "pt": "Vinicius colocando leite vaporizado em um copo de café",
     },
     "text": {
-        "en": "Some weekends I trade the keyboard for the espresso machine and work events "
-              "as a freelance barista for Mizani.",
-        "pt": "Em alguns fins de semana, troco o teclado pela máquina de espresso e trabalho "
-              "em eventos como barista freelancer da Mizani.",
+        "en": "On some weekends, I also work events as a freelance barista for Mizani.",
+        "pt": "Em alguns fins de semana, também trabalho como barista freelancer em eventos "
+              "da Mizani.",
     },
     "points": [
         {

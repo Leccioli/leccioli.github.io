@@ -1,7 +1,6 @@
 {% extends "base.html" %}
 
-{# "in" anima ao carregar. "reveal" anima quando o bloco aparece na tela.
-   --i é a posição do item no grupo: cada um espera um pouco mais que o anterior. #}
+{# "in" anima o topo ao carregar. --i é a ordem: cada item espera um pouco mais que o anterior. #}
 {# Para o Google: diz que a página é o perfil de uma pessoa. Não aparece na tela. #}
 {% block head %}<script type="application/ld+json">{{ profile_data | tojson }}</script>{% endblock %}
 
@@ -33,10 +32,10 @@
 </section>
 
 <section id="projects">
-  <h2 class="reveal">{{ t(ui.projects) }}</h2>
+  <h2>{{ t(ui.projects) }}</h2>
   <div class="projects">
     {% for project in projects %}
-    <article class="project {{ project.layout }} reveal" style="--i: {{ loop.index0 }}">
+    <article class="project {{ project.layout }}">
       <div class="project-text">
         <h3>{{ t(project.title) }}</h3>
         <p class="meta">{{ t(project.org) }}{% if project.start %}, {{ period(project) }}{% endif %}</p>
@@ -60,7 +59,7 @@
 
   {# Só aparece quando houver um estudo publicado em content.py. #}
   {% if case_studies %}
-  <div class="case-studies reveal">
+  <div class="case-studies">
     <h3>{{ t(ui.case_studies) }}</h3>
     <ul role="list">
       {% for study in case_studies %}
@@ -76,8 +75,8 @@
 </section>
 
 <section id="skills">
-  <h2 class="reveal">{{ t(ui.skills) }}</h2>
-  <dl class="skills reveal">
+  <h2>{{ t(ui.skills) }}</h2>
+  <dl class="skills">
     {% for skill in skills %}
     <div>
       <dt>{{ t(skill.title) }}</dt>
@@ -88,7 +87,7 @@
 </section>
 
 <section id="timeline">
-  <h2 class="reveal">{{ t(ui.timeline) }}</h2>
+  <h2>{{ t(ui.timeline) }}</h2>
   {# Os botões começam escondidos: só aparecem se o JavaScript funcionar. #}
   <div class="filters" role="group" aria-label="{{ t(ui.filter) }}" hidden>
     <button type="button" data-filter="all" aria-pressed="true">{{ t(ui.all) }}</button>
@@ -100,7 +99,7 @@
     {% for item in timeline %}
     <li class="{{ item.category }}" data-category="{{ item.category }}"{% if not item.highlight %} data-extra{% endif %}>
       <span class="dot"></span>
-      <div class="what reveal">
+      <div class="what">
         <p class="when">{{ period(item) }}</p>
         <p class="category">{{ t(categories[item.category]) }}{% if item.draft %} <span class="draft">{{ t(ui.draft) }}</span>{% endif %}</p>
         <h3>{{ t(item.title) }}</h3>
@@ -127,17 +126,17 @@
 </section>
 
 <section id="achievements">
-  <h2 class="reveal">{{ t(ui.achievements) }}</h2>
+  <h2>{{ t(ui.achievements) }}</h2>
   <dl class="highlights">
     {% for item in highlights %}
-    <div class="reveal" style="--i: {{ loop.index0 }}">
+    <div>
       <dt>{{ t(item.label) }}</dt>
       <dd><strong{% if t(item.value) | length > 4 %} class="words"{% endif %}>{{ t(item.value) }}</strong> {{ t(item.detail) }}</dd>
     </div>
     {% endfor %}
   </dl>
   <div class="columns">
-    <div class="reveal">
+    <div>
       <h3>{{ t(ui.awards) }}</h3>
       <ul role="list" class="rows">
         {% for award in awards %}
@@ -145,7 +144,7 @@
         {% endfor %}
       </ul>
     </div>
-    <div class="reveal" style="--i: 1">
+    <div>
       <h3>{{ t(ui.certifications) }}</h3>
       <ul role="list" class="rows">
         {% for item in certifications %}
@@ -158,10 +157,10 @@
 </section>
 
 <section id="volunteering">
-  <h2 class="reveal">{{ t(ui.volunteering) }}</h2>
+  <h2>{{ t(ui.volunteering) }}</h2>
   <ul role="list" class="volunteering">
     {% for item in volunteering %}
-    <li class="reveal" style="--i: {{ loop.index0 }}">
+    <li>
       {% if has_photo(item.photo) %}
       <img src="{{ url_for('static', filename='img/' ~ item.photo) }}"{{ photo_size(item.photo) | xmlattr }} alt="{{ t(item.title) }}, {{ t(item.org) }}" loading="lazy">
       {% endif %}
@@ -176,8 +175,8 @@
 </section>
 
 <section id="beyond">
-  <h2 class="reveal">{{ t(ui.beyond) }}</h2>
-  <div class="beyond reveal">
+  <h2>{{ t(ui.beyond) }}</h2>
+  <div class="beyond">
     {% if has_photo(beyond.photo) %}
     <img src="{{ url_for('static', filename='img/' ~ beyond.photo) }}"{{ photo_size(beyond.photo) | xmlattr }} alt="{{ t(beyond.photo_alt) }}" loading="lazy">
     {% endif %}

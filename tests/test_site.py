@@ -142,11 +142,6 @@ def test_confirm_check_really_fails(client, monkeypatch):
             test_nothing_to_confirm_is_published(client, page)
 
 
-def test_project_cards_enter_in_sequence(client):
-    cards = re.findall(r'<article class="project[^>]*--i: (\d+)', client.get("/").text)
-    assert [int(position) for position in cards] == list(range(len(content.PROJECTS)))
-
-
 def test_labels_are_translated(client):
     html = client.get("/pt/").text
     assert "<li>Totem</li>" in html and "<li>Pagamentos</li>" in html

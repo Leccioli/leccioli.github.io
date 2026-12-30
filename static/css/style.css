@@ -102,7 +102,6 @@ a[target="_blank"]::after { content: "\00a0\2197"; content: "\00a0\2197" / ""; }
 
 /* ---------- Movimento ---------- */
 @keyframes rise { from { opacity: 0; transform: translateY(20px); } }
-.waiting { opacity: 0; }
 /* "backwards" vale só até o fim da animação; depois o elemento volta ao normal. */
 .in { animation: rise 350ms var(--ease) calc(var(--i, 0) * 75ms) backwards; }
 
@@ -319,4 +318,3 @@ main > article.study, main > section.study { max-width: 46.5rem; padding: 3rem 1
 @media (forced-colors: active) {
   .filters button[aria-pressed="true"], .languages a[aria-current] { outline: 3px solid Highlight; }
 }
-@media print { .waiting { opacity: 1; } }
