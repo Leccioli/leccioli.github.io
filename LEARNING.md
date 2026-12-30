@@ -226,3 +226,10 @@ O `**values` repassa o que a rota precisar, como o `slug` do estudo de caso.
 
 ### Cuidado com `.items` no Jinja
 Em `skill.items`, o Jinja encontra o método `items()` do dicionário antes da chave "items". Por isso a chave se chama `list`.
+
+### `:has()` escolhe pelo conteúdo
+`.volunteering li:has(img)` pega só os itens que têm foto e lhes dá a linha inteira. Se eu tirar a foto, o item volta sozinho ao tamanho normal.
+
+### Link em nova aba precisa avisar
+`target="_blank"` abre outra aba. Quem usa leitor de tela não vê isso acontecer, então o link diz "(abre em nova aba)" em um texto escondido, e a seta avisa quem enxerga.
+O `rel="noopener"` impede que o outro site controle a aba do meu.

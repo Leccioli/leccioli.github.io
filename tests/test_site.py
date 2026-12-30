@@ -236,3 +236,15 @@ def test_search_engines_find_every_page(client):
     assert [page.removeprefix(content.SITE_URL) for page in pages] == PAGES
     for page in PAGES:
         assert client.get(page).status_code == 200
+
+
+@pytest.mark.parametrize("page, lang", [("/", "en"), ("/pt/", "pt")])
+def test_other_sites_open_in_a_new_tab(client, page, lang):
+    links = re.findall(r"<a ([^>]*)>(.*?)</a>", client.get(page).text, re.S)
+    notice = translate(content.UI["new_tab"], lang)
+    external = [link for link in links if 'href="http' in link[0]]
+    assert external
+    for attributes, text in links:
+        opens_new = 'target="_blank"' in attributes
+        assert opens_new == ('href="http' in attributes), attributes
+        assert opens_new == (notice in text), text

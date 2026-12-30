@@ -620,6 +620,11 @@ TIMELINE = [
             "pt": "Studio Cambridge, Cambridge, Inglaterra",
         },
         "photo": "2018-cambridge.webp",
+        # "Visita": estudei na Studio Cambridge, não na universidade.
+        "photo_caption": {
+            "en": "Visiting Trinity College during the exchange program",
+            "pt": "Visita ao Trinity College durante o intercâmbio",
+        },
         "points": [
             {
                 "en": "A one-month course, living with a host family.",
@@ -754,6 +759,32 @@ VOLUNTEERING = [
     },
 ]
 
+# O lado pessoal, no fim da página.
+BEYOND = {
+    "title": "Barista",
+    "photo": "barista.webp",
+    "photo_alt": {
+        "en": "Vinicius pouring steamed milk into a cup of coffee",
+        "pt": "Vinicius colocando leite vaporizado em um copo de café",
+    },
+    "text": {
+        "en": "Some weekends I trade the keyboard for the espresso machine and work events "
+              "as a freelance barista for Mizani.",
+        "pt": "Em alguns fins de semana, troco o teclado pela máquina de espresso e trabalho "
+              "em eventos como barista freelancer da Mizani.",
+    },
+    "points": [
+        {
+            "en": "SCA (Specialty Coffee Association) certificate: Barista Skills Intermediate.",
+            "pt": "Certificado da SCA (Specialty Coffee Association): Barista Skills Intermediate.",
+        },
+        {
+            "en": "Courses in water for coffee, multisensory perception and latte art.",
+            "pt": "Cursos de água para café, percepção multissensorial e latte art.",
+        },
+    ],
+}
+
 # Textos fixos da interface.
 UI = {
     "projects": {"en": "Projects", "pt": "Projetos"},
@@ -764,6 +795,7 @@ UI = {
     "timeline": {"en": "My path", "pt": "Minha trajetória"},
     "achievements": {"en": "Achievements", "pt": "Conquistas"},
     "volunteering": {"en": "Volunteering", "pt": "Voluntariado"},
+    "beyond": {"en": "Beyond code", "pt": "Além do código"},
     "contact": {"en": "Contact", "pt": "Contato"},
     "case_studies": {"en": "Mobile security case studies", "pt": "Estudos de caso de segurança mobile"},
     "all": {"en": "All", "pt": "Tudo"},
@@ -774,6 +806,7 @@ UI = {
     "languages": {"en": "Languages", "pt": "Idiomas"},
     "trips": {"en": "International experience", "pt": "Experiência internacional"},
     "cv": {"en": "Download CV (PDF)", "pt": "Baixar CV (PDF)"},
+    "new_tab": {"en": "(opens in a new tab)", "pt": "(abre em nova aba)"},
     "skip": {"en": "Skip to content", "pt": "Pular para o conteúdo"},
     "menu": {"en": "Sections", "pt": "Seções"},
     "language": {"en": "Language", "pt": "Idioma"},

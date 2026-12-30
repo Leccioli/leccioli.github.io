@@ -69,6 +69,7 @@ def home(lang):
         highlights=visible(content.HIGHLIGHTS),
         awards=visible(content.AWARDS),
         volunteering=visible(content.VOLUNTEERING),
+        beyond=content.BEYOND,
     )
 
 

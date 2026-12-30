@@ -13,7 +13,7 @@
     <div class="buttons in" style="--i: 4">
       <a class="button primary" href="#projects">{{ t(ui.see_projects) }}</a>
       {% if cv_url %}<a class="button" href="{{ cv_url }}" download>{{ t(ui.cv) }}</a>{% endif %}
-      <a class="button" href="{{ profile.github }}">GitHub</a>
+      <a class="button" href="{{ profile.github }}" target="_blank" rel="noopener">GitHub<span class="sr-only"> {{ t(ui.new_tab) }}</span></a>
     </div>
   </div>
   {% if has_photo(profile.photo) %}
@@ -161,12 +161,30 @@
       {% if has_photo(item.photo) %}
       <img src="{{ url_for('static', filename='img/' ~ item.photo) }}" alt="{{ t(item.title) }}, {{ t(item.org) }}" loading="lazy">
       {% endif %}
-      <h3>{{ t(item.title) }}</h3>
-      <p class="meta">{{ t(item.org) }}, {{ period(item) }}</p>
-      <p>{{ t(item.detail) }}</p>
+      <div>
+        <h3>{{ t(item.title) }}</h3>
+        <p class="meta">{{ t(item.org) }}, {{ period(item) }}</p>
+        <p>{{ t(item.detail) }}</p>
+      </div>
     </li>
     {% endfor %}
   </ul>
+</section>
+
+<section id="beyond">
+  <h2 class="reveal">{{ t(ui.beyond) }}</h2>
+  <div class="beyond reveal">
+    {% if has_photo(beyond.photo) %}
+    <img src="{{ url_for('static', filename='img/' ~ beyond.photo) }}" alt="{{ t(beyond.photo_alt) }}" loading="lazy">
+    {% endif %}
+    <div>
+      <h3>{{ t(beyond.title) }}</h3>
+      <p>{{ t(beyond.text) }}</p>
+      <ul role="list" class="points">
+        {% for point in beyond.points %}<li>{{ t(point) }}</li>{% endfor %}
+      </ul>
+    </div>
+  </div>
 </section>
 
 <section id="contact" class="contact">
