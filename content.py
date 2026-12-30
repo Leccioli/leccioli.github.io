@@ -794,7 +794,7 @@ BEYOND = {
 # A página /de/, uma brincadeira. O alemão não tem tradução de propósito.
 GERMAN = {
     "title": "Ach nee!",
-    "notice": "Achtung, Baustelle: Mein Deutsch ist noch im Bau.",
+    "notice": "Achtung! Mein Deutsch ist noch eine Baustelle.",
     "rows": [
         ("Niveau", "A1"),
         ("Fortschritt", "langsam, aber pünktlich"),

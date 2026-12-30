@@ -268,7 +268,7 @@ def test_german_page(client):
     html = client.get("/de/").text
     assert '<html lang="de">' in html
     text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html))
-    for line in ["Ach nee!", "Achtung, Baustelle: Mein Deutsch ist noch im Bau.", "Niveau: A1",
+    for line in ["Ach nee!", "Achtung! Mein Deutsch ist noch eine Baustelle.", "Niveau: A1",
                  "Fortschritt: langsam, aber pünktlich", "Status: Bitte warten",
                  "Eltern haften für ihre Kinder."]:
         assert line in text
