@@ -5,7 +5,14 @@ from pathlib import Path
 from flask import Flask, Response, abort, render_template, url_for
 
 import content
-from helpers import find_by_slug, format_period, photo_exists, sort_timeline, translate
+from helpers import (
+    find_by_slug,
+    format_period,
+    photo_exists,
+    photo_size,
+    sort_timeline,
+    translate,
+)
 
 app = Flask(__name__)
 
@@ -62,6 +69,7 @@ def page_context(lang):
 
     return {
         "lang": lang,
+        "html_lang": "pt-BR" if lang == "pt" else "en",
         "t": t,
         "period": period,
         "visible": visible,
@@ -70,6 +78,7 @@ def page_context(lang):
         "cv_url": cv_url(lang),
         "site_url": content.SITE_URL,
         "has_photo": lambda name: photo_exists(app.static_folder, name),
+        "photo_size": lambda name: photo_size(app.static_folder, name),
         # Páginas com tradução trocam este valor pelo próprio endereço.
         "language_urls": both_languages("home"),
     }
@@ -108,6 +117,14 @@ def case_study(slug, lang):
     context = page_context(lang)
     context["language_urls"] = both_languages("case_study", slug=slug)
     return render_template("case_study.html", **context, study=study)
+
+
+# O menu desta página continua em inglês; só o miolo está em alemão.
+@app.route("/de/")
+def german():
+    context = page_context("en")
+    context["html_lang"] = "de"
+    return render_template("german.html", **context, german=content.GERMAN)
 
 
 # Para os buscadores: o robots.txt aponta para o sitemap, que lista as páginas.

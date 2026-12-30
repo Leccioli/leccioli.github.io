@@ -20,7 +20,7 @@
     </div>
   </div>
   {% if has_photo(profile.photo) %}
-  <img class="portrait in" style="--i: 2" src="{{ url_for('static', filename='img/' ~ profile.photo) }}" alt="{{ profile.name }}">
+  <img class="portrait in" fetchpriority="high" style="--i: 2" src="{{ url_for('static', filename='img/' ~ profile.photo) }}"{{ photo_size(profile.photo) | xmlattr }} alt="{{ profile.name }}">
   {% endif %}
   <div class="trips">
     <h2>{{ t(ui.trips) }}</h2>
@@ -52,7 +52,7 @@
       </ul>
       {% endif %}
       {% if has_photo(project.image) %}
-      <img src="{{ url_for('static', filename='img/' ~ project.image) }}" alt="{{ t(project.image_alt) }}" loading="lazy">
+      <img src="{{ url_for('static', filename='img/' ~ project.image) }}"{{ photo_size(project.image) | xmlattr }} alt="{{ t(project.image_alt) }}" loading="lazy">
       {% endif %}
     </article>
     {% endfor %}
@@ -113,7 +113,8 @@
         {% with links = item.links %}{% include "_links.html" %}{% endwith %}
         {% if has_photo(item.photo) %}
         <figure>
-          <img src="{{ url_for('static', filename='img/' ~ item.photo) }}" alt="{{ t(item.title) }}, {{ t(item.photo_caption or item.org) }}" loading="lazy">
+          {% set size = photo_size(item.photo) %}
+          <img style="--ratio: {{ (size.width / size.height) | round(4) }}" src="{{ url_for('static', filename='img/' ~ item.photo) }}"{{ photo_size(item.photo) | xmlattr }} alt="{{ t(item.title) }}, {{ t(item.photo_caption or item.org) }}" loading="lazy">
           {% if item.photo_caption %}<figcaption class="meta">{{ t(item.photo_caption) }}</figcaption>{% endif %}
         </figure>
         {% endif %}
@@ -162,7 +163,7 @@
     {% for item in volunteering %}
     <li class="reveal" style="--i: {{ loop.index0 }}">
       {% if has_photo(item.photo) %}
-      <img src="{{ url_for('static', filename='img/' ~ item.photo) }}" alt="{{ t(item.title) }}, {{ t(item.org) }}" loading="lazy">
+      <img src="{{ url_for('static', filename='img/' ~ item.photo) }}"{{ photo_size(item.photo) | xmlattr }} alt="{{ t(item.title) }}, {{ t(item.org) }}" loading="lazy">
       {% endif %}
       <div>
         <h3>{{ t(item.title) }}</h3>
@@ -178,7 +179,7 @@
   <h2 class="reveal">{{ t(ui.beyond) }}</h2>
   <div class="beyond reveal">
     {% if has_photo(beyond.photo) %}
-    <img src="{{ url_for('static', filename='img/' ~ beyond.photo) }}" alt="{{ t(beyond.photo_alt) }}" loading="lazy">
+    <img src="{{ url_for('static', filename='img/' ~ beyond.photo) }}"{{ photo_size(beyond.photo) | xmlattr }} alt="{{ t(beyond.photo_alt) }}" loading="lazy">
     {% endif %}
     <div>
       <h3>{{ t(beyond.title) }}</h3>

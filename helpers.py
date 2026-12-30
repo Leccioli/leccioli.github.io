@@ -2,6 +2,8 @@
 
 from pathlib import Path
 
+from PIL import Image
+
 MONTHS = {
     "en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
            "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
@@ -46,6 +48,12 @@ def find_by_slug(items, slug):
 def photo_exists(static_folder, name):
     """Uma foto só entra na página quando o arquivo está em static/img."""
     return bool(name) and (Path(static_folder) / "img" / name).is_file()
+
+
+def photo_size(static_folder, name):
+    """Largura e altura em pixels. O Pillow lê só o começo do arquivo, não a foto toda."""
+    with Image.open(Path(static_folder) / "img" / name) as photo:
+        return {"width": photo.width, "height": photo.height}
 
 
 def sort_timeline(items):

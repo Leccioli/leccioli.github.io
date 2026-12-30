@@ -789,6 +789,19 @@ BEYOND = {
     ],
 }
 
+# A página /de/, uma brincadeira. O alemão não tem tradução de propósito.
+GERMAN = {
+    "title": "Ach nee!",
+    "notice": "Achtung, Baustelle: Mein Deutsch ist noch im Bau.",
+    "rows": [
+        ("Niveau", "A1"),
+        ("Fortschritt", "langsam, aber pünktlich"),
+        ("Status", "Bitte warten"),
+    ],
+    "warning": "Eltern haften für ihre Kinder.",
+    "english": "Vinicius's German is still under construction. Level A1: slow, but punctual.",
+}
+
 # Textos fixos da interface.
 UI = {
     "projects": {"en": "Projects", "pt": "Projetos"},

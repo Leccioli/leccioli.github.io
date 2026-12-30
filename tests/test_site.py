@@ -153,7 +153,7 @@ def test_labels_are_translated(client):
     assert "<li>Kiosk</li>" not in html and "<li>Payments</li>" not in html
 
 
-@pytest.mark.parametrize("page", [*PAGES, "/404.html"])
+@pytest.mark.parametrize("page", [*PAGES, "/404.html", "/de/"])
 def test_accessibility_basics(client, page):
     html = client.get(page).text
     images = re.findall(r"<img[^>]*>", html)
@@ -262,3 +262,53 @@ def test_google_knows_who_the_page_is_about(client, page, lang):
     assert person["jobTitle"] == translate(content.PROFILE["role"], lang)
     assert {"LinkedIn", "GitHub"} <= {link["label"] for link in content.PROFILE["links"] if link["url"] in person["sameAs"]}
     assert client.get(person["image"].removeprefix(content.SITE_URL)).status_code == 200
+
+
+def test_german_page(client):
+    html = client.get("/de/").text
+    assert '<html lang="de">' in html
+    text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html))
+    for line in ["Ach nee!", "Achtung, Baustelle: Mein Deutsch ist noch im Bau.", "Niveau: A1",
+                 "Fortschritt: langsam, aber pünktlich", "Status: Bitte warten",
+                 "Eltern haften für ihre Kinder."]:
+        assert line in text
+    # O que não está em alemão precisa dizer em que idioma está.
+    assert re.search(r'<p lang="en">Vinicius[^<]+still under construction', html)
+    assert re.search(r'<a [^>]*lang="en" href="/">Continue in English</a>', html)
+    assert re.search(r'<a [^>]*lang="pt-BR" href="/pt/">Continuar em português</a>', html)
+    assert '<header class="topbar" lang="en">' in html
+    assert html.count("aria-current") == 1
+
+
+def test_german_page_stays_out_of_search(client):
+    german = client.get("/de/").text
+    assert '<meta name="robots" content="noindex">' in german
+    assert 'rel="canonical"' not in german and 'rel="alternate"' not in german
+    assert "/de/" not in client.get("/sitemap.xml").text
+    for page in PAGES:
+        html = client.get(page).text
+        assert "noindex" not in html
+        assert not re.search(r'hreflang="de', html)
+        assert 'aria-label="DE, Deutsch (under construction)"' in html
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_images_reserve_their_space(client, page):
+    """Com largura e altura no HTML, a página não pula quando a foto chega."""
+    images = re.findall(r"<img[^>]*>", client.get(page).text)
+    assert images
+    for image in images:
+        path = re.search(r'src="/([^"]+)"', image)[1]
+        with Image.open(Path(app.root_path, path)) as photo:
+            assert f'width="{photo.width}"' in image and f'height="{photo.height}"' in image
+    urgent = [image for image in images if 'fetchpriority="high"' in image]
+    assert len(urgent) == 1 and "portrait" in urgent[0]
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_fonts_are_requested_early(client, page):
+    tags = re.findall(r'<link rel="preload"[^>]*>', client.get(page).text)
+    assert len(tags) == 2
+    for tag in tags:
+        assert 'as="font"' in tag and "crossorigin" in tag
+        assert client.get(re.search(r'href="([^"]+)"', tag)[1]).status_code == 200

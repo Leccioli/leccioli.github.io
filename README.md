@@ -19,7 +19,8 @@ Open http://127.0.0.1:5000. With `--debug`, drafts are visible and marked as suc
 |---|---|
 | `content.py` | All text, in both languages |
 | `app.py` | Routes |
-| `helpers.py` | Date formatting, translation and sorting |
+| `templates/german.html` | The `/de/` page, a joke kept out of search engines |
+| `helpers.py` | Date formatting, translation, photo sizes and sorting |
 | `templates/`, `static/` | HTML, CSS, JavaScript, fonts and images |
 | `static/js/header.js` | Top bar that hides on the way down and returns on the way up |
 | `static/js/trail.js` | The line that follows the scroll, from the name to the contact section |

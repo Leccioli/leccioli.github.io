@@ -20,6 +20,11 @@ def home():
 
 
 @freezer.register_generator
+def german():
+    yield {}
+
+
+@freezer.register_generator
 def case_study():
     for study in visible(content.CASE_STUDIES):
         yield {"slug": study["slug"], "lang": "en"}

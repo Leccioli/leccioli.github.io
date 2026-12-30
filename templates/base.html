@@ -1,5 +1,7 @@
 <!doctype html>
-<html lang="{{ 'pt-BR' if lang == 'pt' else 'en' }}">
+{# Na página em alemão, o topo e o rodapé seguem em inglês e precisam dizer isso. #}
+{% set ui_lang = {} if html_lang == t({"en": "en", "pt": "pt-BR"}) else {"lang": "en"} %}
+<html lang="{{ html_lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,7 +10,7 @@
   <meta property="og:title" content="{{ self.title() }}">
   <meta property="og:description" content="{{ self.description() }}">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="{{ site_url }}{{ language_urls[lang] }}">
+  <meta property="og:url" content="{{ site_url }}{{ url_for('german') if html_lang == 'de' else language_urls[lang] }}">
   <meta property="og:site_name" content="{{ profile.name }}">
   <meta property="og:locale" content="{{ 'pt_BR' if lang == 'pt' else 'en_US' }}">
   <meta property="og:locale:alternate" content="{{ 'en_US' if lang == 'pt' else 'pt_BR' }}">
@@ -21,9 +23,11 @@
   {# Prova ao Google Search Console que o site é meu. Não apagar: ele confere de novo de tempos em tempos. #}
   <meta name="google-site-verification" content="ISOEsFt7hYS2v7ZuNFpyct6XcozyDXt-WmfPcDa3M9k">
   <meta name="color-scheme" content="light">
+  {% block search %}
   <link rel="canonical" href="{{ site_url }}{{ language_urls[lang] }}">
   <link rel="alternate" hreflang="en" href="{{ site_url }}{{ language_urls.en }}">
   <link rel="alternate" hreflang="pt-BR" href="{{ site_url }}{{ language_urls.pt }}">
+  {% endblock %}
   <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
   {% for font in ("martian-mono", "atkinson-hyperlegible-next") %}
   <link rel="preload" href="{{ url_for('static', filename='fonts/' ~ font ~ '.woff2') }}" as="font" type="font/woff2" crossorigin>
@@ -35,8 +39,8 @@
   {% block head %}{% endblock %}
 </head>
 <body>
-  <a class="skip" href="#main">{{ t(ui.skip) }}</a>
-  <header class="topbar">
+  <a class="skip" href="#main"{{ ui_lang | xmlattr }}>{{ t(ui.skip) }}</a>
+  <header class="topbar"{{ ui_lang | xmlattr }}>
     {% set home_url = url_for('home', lang=lang) %}
     <a class="brand" href="{{ home_url }}">{{ profile.name }}</a>
     {# No celular os links ficam atrás deste botão. Sem JavaScript, ele não aparece e os links ficam à vista. #}
@@ -49,8 +53,9 @@
       <a href="{{ home_url }}#contact">{{ t(ui.contact) }}</a>
     </nav>
     <nav class="languages" aria-label="{{ t(ui.language) }}">
-      <a href="{{ language_urls.en }}" hreflang="en" lang="en" aria-label="EN, English" {% if lang == 'en' %}aria-current="page"{% endif %}>EN</a>
-      <a href="{{ language_urls.pt }}" hreflang="pt-BR" lang="pt-BR" aria-label="PT, Português" {% if lang == 'pt' %}aria-current="page"{% endif %}>PT</a>
+      <a href="{{ language_urls.en }}" hreflang="en" lang="en" aria-label="EN, English" {% if html_lang == 'en' %}aria-current="page"{% endif %}>EN</a>
+      <a href="{{ language_urls.pt }}" hreflang="pt-BR" lang="pt-BR" aria-label="PT, Português" {% if html_lang == 'pt-BR' %}aria-current="page"{% endif %}>PT</a>
+      <a href="{{ url_for('german') }}" lang="de" aria-label="DE, Deutsch (under construction)" {% if html_lang == 'de' %}aria-current="page"{% endif %}>DE</a>
     </nav>
   </header>
 
@@ -58,6 +63,6 @@
     {% block main %}{% endblock %}
   </main>
 
-  <footer class="footer">{{ profile.name }}. {{ t(ui.footer) }}</footer>
+  <footer class="footer"{{ ui_lang | xmlattr }}>{{ profile.name }}. {{ t(ui.footer) }}</footer>
 </body>
 </html>

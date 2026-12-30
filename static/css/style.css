@@ -141,7 +141,12 @@ a[target="_blank"]::after { content: "\00a0\2197"; content: "\00a0\2197" / ""; }
 /* Celular: foto menor e logo no começo; texto afastado da linha. */
 @media (max-width: 44.99rem) {
   .hero { gap: 1.5rem; }
-  .topbar { column-gap: .6rem; }
+  .topbar { column-gap: .4rem; }
+  .menu-button { padding-inline: .6rem; }
+  /* Nome, menu e três idiomas em uma linha só. */
+  .brand { font-size: .85rem; }
+  .languages { gap: .1rem; }
+  .languages a { padding-inline: .3rem; }
   .sections { order: 1; width: 100%; }
   .menu-button:not([hidden]) ~ .sections { display: none; flex-direction: column; padding-block: .5rem; font-size: 1.1rem; }
   .menu-button[aria-expanded="true"] ~ .sections { display: flex; }
@@ -217,7 +222,8 @@ a[target="_blank"]::after { content: "\00a0\2197"; content: "\00a0\2197" / ""; }
 .timeline .points { margin-top: .75rem; }
 .timeline .links { margin-top: .75rem; font-size: .98rem; }
 .timeline figure { margin: 1.25rem 0 0; }
-.timeline img { max-height: 26rem; width: auto; }
+/* Até 26rem de altura. A proporção reserva o lugar antes de a foto carregar. */
+.timeline img { width: min(100%, 26rem * var(--ratio)); }
 .timeline figcaption { margin-top: .4rem; }
 .more { margin: 2.5rem 0 0 2.5rem; background: var(--bg); }
 
@@ -256,6 +262,25 @@ main > article.study, main > section.study { max-width: 46.5rem; padding: 3rem 1
 .study h1 { font-size: clamp(1.7rem, 4.6vw, 2.6rem); font-weight: 800; letter-spacing: -.07em; margin-block: 1rem; }
 .study > section { margin-top: 2.5rem; }
 .study > section h2 { font-size: 1.3rem; margin-bottom: .6rem; }
+
+/* Tablet: o topo mais justo, para caber em uma linha. */
+@media (min-width: 45rem) and (max-width: 59.99rem) {
+  .topbar { column-gap: .75rem; }
+  .brand { font-size: .85rem; }
+  .sections { column-gap: .7rem; }
+  .languages { gap: .1rem; }
+  .languages a { padding-inline: .3rem; }
+}
+
+/* ---------- /de/: um comprovante em alemão ---------- */
+.german { background: var(--roll); display: grid; gap: 1.75rem; justify-items: center; text-align: center; }
+.receipt { width: min(100%, 27rem); padding: 2.5rem 1.5rem; background: var(--bg); font-family: var(--display); letter-spacing: -.05em; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / 18px 51% repeat-x, conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / 18px 51% repeat-x; }
+.receipt h1 { font-size: 2.2rem; font-weight: 800; }
+.receipt .notice { margin-top: 1rem; font-weight: 700; }
+.receipt dl { margin: 1.5rem 0; padding-block: 1rem; border-block: 2px dashed var(--ink); }
+.receipt dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; font-size: .92rem; line-height: 1.9; }
+.receipt dd { margin: 0 0 0 auto; font-weight: 700; }
+.german .buttons { justify-content: center; }
 
 @media (min-width: 45rem) {
   .menu-button { display: none; }

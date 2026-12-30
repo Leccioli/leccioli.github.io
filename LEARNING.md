@@ -241,3 +241,12 @@ O `size-adjust` estica a provisória, e o `preload` pede as fontes antes de o na
 ### Dados estruturados
 O bloco `application/ld+json` descreve a página para o Google: é o perfil de uma pessoa, com este nome e estes links.
 O `tojson` do Jinja transforma o dicionário do Python em JSON e troca caracteres perigosos, como o `<`.
+
+### Largura e altura no `<img>`
+Com `width` e `height`, o navegador calcula a proporção e guarda o lugar da foto antes de ela chegar. O CSS continua mandando no tamanho final.
+Na trajetória isso não bastava, porque o CSS também limita a altura. Ali a proporção vai em uma variável, `--ratio`, e o CSS faz a conta da largura.
+O `fetchpriority="high"` põe o retrato na frente da fila, porque ele é a maior coisa da primeira tela.
+
+### Página fora do Google
+A `/de/` é uma brincadeira, então leva `noindex` e fica fora do sitemap. Não bloqueei no `robots.txt` de propósito: bloqueado, o Google nem leria o `noindex`.
+O `{% block search %}` do `base.html` deixa essa página trocar só aquele trecho do `<head>`.

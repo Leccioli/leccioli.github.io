@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{# Uma brincadeira: a versão em alemão ainda está em obras. #}
+{% block title %}{{ german.title }} | {{ profile.name }}{% endblock %}
+{% block description %}{{ german.english }}{% endblock %}
+{# Fora dos buscadores: sem canonical e sem hreflang. #}
+{% block search %}<meta name="robots" content="noindex">{% endblock %}
+
+{% block main %}
+<section class="german">
+  <div class="receipt">
+    <h1>{{ german.title }}</h1>
+    <p class="notice">{{ german.notice }}</p>
+    <dl>
+      {% for label, value in german.rows %}
+      <div><dt>{{ label }}:</dt> <dd>{{ value }}</dd></div>
+      {% endfor %}
+    </dl>
+    <p>{{ german.warning }}</p>
+  </div>
+  <p lang="en">{{ german.english }}</p>
+  <div class="buttons">
+    <a class="button primary" lang="en" href="{{ url_for('home', lang='en') }}">Continue in English</a>
+    <a class="button" lang="pt-BR" href="{{ url_for('home', lang='pt') }}">Continuar em português</a>
+  </div>
+</section>
+{% endblock %}
