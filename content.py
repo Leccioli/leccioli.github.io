@@ -26,8 +26,10 @@ PROFILE = {
         "pt": "Hoje na TOTVS, no Rio de Janeiro",
     },
     "tagline": {
-        "en": "I like to investigate: trace a problem, form hypotheses and find the cause.",
-        "pt": "Gosto de investigar: rastrear um problema, levantar hipóteses e achar a causa.",
+        "en": "I like the hard bugs, the ones you only solve by looking at the app, the API "
+              "and the database together.",
+        "pt": "Gosto dos bugs difíceis, aqueles que só se resolvem olhando o app, a API e o "
+              "banco de dados juntos.",
     },
     "github": "https://github.com/Leccioli",
     "languages": {
@@ -171,8 +173,10 @@ PROJECTS = [
         },
         "org": {"en": "Personal project", "pt": "Projeto pessoal"},
         "summary": {
-            "en": "A Bible reading app built with Flutter.",
-            "pt": "Um app de leitura da Bíblia feito em Flutter.",
+            "en": "I started it to learn Flutter and API requests, with help from AI. I'm a "
+                  "Christian, so I chose the Bible. It's not finished yet.",
+            "pt": "Comecei para aprender Flutter e requisições a uma API, com ajuda de IA. Sou "
+                  "cristão, então escolhi a Bíblia. Ainda não terminei.",
         },
         "points": [
             {
@@ -184,12 +188,8 @@ PROJECTS = [
                 "pt": "Busca por palavra e versículo do dia.",
             },
             {
-                "en": "Cubit for state management and a repository layer for data access.",
-                "pt": "Cubit para o gerenciamento de estado e camada de repositório para o acesso aos dados.",
-            },
-            {
-                "en": "Unit and widget tests.",
-                "pt": "Testes unitários e de widget.",
+                "en": "Cubit, a repository layer and tests.",
+                "pt": "Cubit, camada de repositório e testes.",
             },
         ],
         "tags": ["Flutter", "Cubit", {"en": "Tests", "pt": "Testes"}],
@@ -212,8 +212,10 @@ PROJECTS = [
         },
         "org": {"en": "Personal project", "pt": "Projeto pessoal"},
         "summary": {
-            "en": "A personal finance web app that keeps the data on the device itself.",
-            "pt": "Um app web de finanças pessoais que guarda os dados no próprio aparelho.",
+            "en": "I pay for a lot in installments, and no app gave me a clear view of my "
+                  "cash flow. So I made my own.",
+            "pt": "Parcelo muita coisa no cartão e nenhum app me mostrava bem o fluxo de caixa. "
+                  "Então fiz um para mim.",
         },
         "points": [
             {
@@ -231,8 +233,8 @@ PROJECTS = [
                 "pt": "Pode ser instalado no celular e funciona offline.",
             },
             {
-                "en": "Developed with AI assistance.",
-                "pt": "Desenvolvido com apoio de IA.",
+                "en": "Claude wrote the code. I set the requirements, tested it and reported the bugs.",
+                "pt": "O Claude escreveu o código. Eu defini os requisitos, testei e apontei os bugs.",
             },
         ],
         "tags": ["JavaScript", "PWA", "CSP"],
