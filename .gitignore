@@ -1,0 +1,26 @@
+# --- Ambiente virtual ---
+.venv/
+
+# --- Cache de bytecode do Python ---
+__pycache__/
+*.py[cod]
+
+# --- Site estatico gerado (Frozen-Flask) ---
+build/
+
+# --- Segredos e configuracao local ---
+.env
+.env.*
+!.env.example
+
+# --- Editores ---
+.vscode/
+.idea/
+
+# --- Sistema operacional ---
+Thumbs.db
+.DS_Store
+
+# --- Material privado (nunca publicar) ---
+notas.txt
+.pytest_cache/

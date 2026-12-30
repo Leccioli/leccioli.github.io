@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{# "in" anima ao carregar. "reveal" anima quando o bloco aparece na tela.
+   --i é a posição do item no grupo: cada um espera um pouco mais que o anterior. #}
+{% block main %}
+<section class="hero">
+  <div class="hero-text">
+    <h1 class="in">{{ profile.name }}</h1>
+    <p class="role in" style="--i: 1">{{ t(profile.role) }}</p>
+    <p class="focus in" style="--i: 2">{{ t(profile.focus) }}</p>
+    <p class="now in" style="--i: 2">{{ t(profile.now) }}</p>
+    <p class="tagline in" style="--i: 3">{{ t(profile.tagline) }}</p>
+    <div class="buttons in" style="--i: 4">
+      <a class="button primary" href="#projects">{{ t(ui.see_projects) }}</a>
+      {% if cv_url %}<a class="button" href="{{ cv_url }}" download>{{ t(ui.cv) }}</a>{% endif %}
+      <a class="button" href="{{ profile.github }}">GitHub</a>
+    </div>
+  </div>
+  {% if has_photo(profile.photo) %}
+  <img class="portrait in" style="--i: 2" src="{{ url_for('static', filename='img/' ~ profile.photo) }}" alt="{{ profile.name }}">
+  {% endif %}
+  <div class="trips">
+    <h2>{{ t(ui.trips) }}</h2>
+    <ol role="list" class="route">
+      {% for trip in trips %}
+      <li><span class="dot"></span><strong>{{ t(trip.what) }}</strong> <span class="place">{{ t(trip.place) }}</span> <span class="date">{{ period({"start": trip.date, "end": trip.date}) }}</span></li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section id="projects">
+  <h2 class="reveal">{{ t(ui.projects) }}</h2>
+  <div class="projects">
+    {% for project in projects %}
+    <article class="project {{ project.layout }} reveal" style="--i: {{ loop.index0 }}">
+      <div class="project-text">
+        <h3>{{ t(project.title) }}</h3>
+        <p class="meta">{{ t(project.org) }}{% if project.start %}, {{ period(project) }}{% endif %}</p>
+        <p class="summary">{{ t(project.summary) }}</p>
+        <ul role="list" class="tags">
+          {% for tag in project.tags %}<li>{{ t(tag) }}</li>{% endfor %}
+        </ul>
+        {% with links = project.links %}{% include "_links.html" %}{% endwith %}
+      </div>
+      {% if project.points %}
+      <ul role="list" class="points">
+        {% for point in project.points %}<li>{{ t(point) }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+      {% if has_photo(project.image) %}
+      <img src="{{ url_for('static', filename='img/' ~ project.image) }}" alt="{{ t(project.image_alt) }}" loading="lazy">
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+
+  {# Só aparece quando houver um estudo publicado em content.py. #}
+  {% if case_studies %}
+  <div class="case-studies reveal">
+    <h3>{{ t(ui.case_studies) }}</h3>
+    <ul role="list">
+      {% for study in case_studies %}
+      <li>
+        <a href="{{ url_for('case_study', slug=study.slug, lang=lang) }}">{{ t(study.title) }}</a>
+        {% if study.draft %}<span class="draft">{{ t(ui.draft) }}</span>{% endif %}
+        <p>{{ t(study.summary) }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+</section>
+
+<section id="timeline">
+  <h2 class="reveal">{{ t(ui.timeline) }}</h2>
+  {# Os botões começam escondidos: só aparecem se o JavaScript funcionar. #}
+  <div class="filters" role="group" aria-label="{{ t(ui.filter) }}" hidden>
+    <button type="button" data-filter="all" aria-pressed="true">{{ t(ui.all) }}</button>
+    {% for key, label in categories.items() %}
+    <button type="button" class="{{ key }}" data-filter="{{ key }}" aria-pressed="false">{{ t(label) }}</button>
+    {% endfor %}
+  </div>
+  <ol role="list" class="timeline">
+    {% for item in timeline %}
+    <li class="{{ item.category }}" data-category="{{ item.category }}"{% if not item.highlight %} data-extra{% endif %}>
+      <span class="dot"></span>
+      <div class="what reveal">
+        <p class="when">{{ period(item) }}</p>
+        <p class="category">{{ t(categories[item.category]) }}{% if item.draft %} <span class="draft">{{ t(ui.draft) }}</span>{% endif %}</p>
+        <h3>{{ t(item.title) }}</h3>
+        <p class="meta">{{ t(item.org) }}</p>
+        {% if item.points %}
+        <ul role="list" class="points">
+          {% for point in item.points %}<li>{{ t(point) }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+        {% with links = item.links %}{% include "_links.html" %}{% endwith %}
+        {% if has_photo(item.photo) %}
+        <img src="{{ url_for('static', filename='img/' ~ item.photo) }}" alt="{{ t(item.title) }}, {{ t(item.org) }}" loading="lazy">
+        {% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  {# Começa escondido: sem JavaScript, a trajetória aparece inteira. #}
+  <button type="button" class="more" aria-expanded="false" data-more="{{ t(ui.see_all) }}" data-less="{{ t(ui.see_less) }}" hidden>{{ t(ui.see_all) }}</button>
+</section>
+
+<section id="achievements">
+  <h2 class="reveal">{{ t(ui.achievements) }}</h2>
+  <dl class="highlights">
+    {% for item in highlights %}
+    <div class="reveal" style="--i: {{ loop.index0 }}">
+      <dt>{{ t(item.label) }}</dt>
+      <dd><strong{% if t(item.value) | length > 4 %} class="words"{% endif %}>{{ t(item.value) }}</strong> {{ t(item.detail) }}</dd>
+    </div>
+    {% endfor %}
+  </dl>
+  <div class="columns">
+    <div class="reveal">
+      <h3>{{ t(ui.awards) }}</h3>
+      <ul role="list" class="rows">
+        {% for award in awards %}
+        <li><strong>{{ t(award.title) }}</strong> <span>{{ t(award.result) }}</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="reveal" style="--i: 1">
+      <h3>{{ t(ui.certifications) }}</h3>
+      <ul role="list" class="rows">
+        {% for item in certifications %}
+        <li><strong>{{ t(item.title) }}</strong>
+          <span>{% if item.in_progress %}{{ t(ui.in_progress) }}{% else %}{{ period({"start": item.date, "end": item.date}) }}{% endif %}</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="volunteering">
+  <h2 class="reveal">{{ t(ui.volunteering) }}</h2>
+  <ul role="list" class="volunteering">
+    {% for item in volunteering %}
+    <li class="reveal" style="--i: {{ loop.index0 }}">
+      {% if has_photo(item.photo) %}
+      <img src="{{ url_for('static', filename='img/' ~ item.photo) }}" alt="{{ t(item.title) }}, {{ t(item.org) }}" loading="lazy">
+      {% endif %}
+      <h3>{{ t(item.title) }}</h3>
+      <p class="meta">{{ t(item.org) }}, {{ period(item) }}</p>
+      <p>{{ t(item.detail) }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section id="contact" class="contact">
+  <h2>{{ t(ui.contact) }}</h2>
+  <p>{{ t(profile.location) }}</p>
+  <p>{{ t(ui.languages) }}: {{ t(profile.languages) }}</p>
+  {% with links = profile.links %}{% include "_links.html" %}{% endwith %}
+</section>
+{% endblock %}

@@ -1,0 +1,194 @@
+"""Regras que o site precisa cumprir antes de ir ao ar. Uso: python -m pytest"""
+
+import re
+from pathlib import Path
+
+import pytest
+
+import content
+from app import app
+from helpers import format_period, translate
+
+PAGES = ["/", "/pt/"]
+
+
+@pytest.fixture
+def client():
+    app.debug = False
+    return app.test_client()
+
+
+@pytest.fixture
+def debug_client():
+    app.debug = True
+    yield app.test_client()
+    app.debug = False
+
+
+def walk(value):
+    """Percorre listas e dicionários e devolve cada dicionário encontrado."""
+    if isinstance(value, dict):
+        yield value
+        for child in value.values():
+            yield from walk(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from walk(child)
+
+
+def all_content():
+    for name in dir(content):
+        if name.isupper():
+            yield from walk(getattr(content, name))
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_page_opens(client, page):
+    assert client.get(page).status_code == 200
+
+
+def test_each_page_declares_its_language(client):
+    assert '<html lang="en">' in client.get("/").text
+    assert '<html lang="pt-BR">' in client.get("/pt/").text
+
+
+def test_every_translation_has_both_languages():
+    for item in all_content():
+        if "en" in item or "pt" in item:
+            assert set(item) == {"en", "pt"}, item
+            assert all(item.values()), item
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_drafts_stay_out(client, page):
+    html = client.get(page).text
+    lang = "pt" if page == "/pt/" else "en"
+    drafts = [item for item in all_content() if item.get("draft") is True]
+    assert drafts
+    for draft in drafts:
+        if "url" in draft:
+            assert f'href="{draft["url"]}"' not in html
+        else:
+            assert translate(draft["title"], lang) not in html
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_private_or_unwanted_text_stays_out(client, page):
+    html = client.get(page).text
+    assert "tel:" not in html
+    assert not re.search(r"open to work|looking for|relocat|em busca de|realoca", html, re.I)
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_internal_links_work(client, page):
+    html = client.get(page).text
+    for link in set(re.findall(r'(?:href|src)="(/[^"]*)"', html)):
+        path, _, anchor = link.partition("#")
+        response = client.get(path)
+        assert response.status_code == 200, link
+        if anchor:
+            assert f'id="{anchor}"' in response.text, link
+
+
+@pytest.mark.parametrize("prefix", ["", "/pt"])
+def test_case_study_template(client, debug_client, prefix):
+    url = f"{prefix}/case-studies/template/"
+    assert debug_client.get(url).status_code == 200
+    app.debug = False
+    assert client.get(url).status_code == 404
+
+
+def test_format_period():
+    assert format_period("2026-05", None, "en") == "May 2026 – Present"
+    assert format_period("2018-01", "2018-01", "pt") == "jan 2018"
+    assert format_period("2013", "2013", "en") == "2013"
+
+
+def test_photos_are_light_and_have_no_metadata():
+    images = Path(app.static_folder, "img")
+    for photo in images.iterdir():
+        assert photo.suffix in {".svg", ".webp"}, f"passe {photo.name} pelo prepare_photos.py"
+        assert photo.stat().st_size <= 150 * 1024, f"{photo.name} passa de 150 KB"
+        assert b"EXIF" not in photo.read_bytes(), f"{photo.name} tem metadados"
+
+
+@pytest.mark.parametrize("page, cv", [("/", "EN"), ("/pt/", "PT")])
+def test_each_language_has_its_cv(client, page, cv):
+    html = client.get(page).text
+    assert f"Vinicius-Leccioli-CV-{cv}.pdf" in html
+    assert html.count(".pdf") == 1
+
+
+@pytest.mark.parametrize("cv, language", [("EN", "en-US"), ("PT", "pt-BR")])
+def test_cv_declares_its_language(cv, language):
+    """O leitor de tela escolhe a pronúncia por essa marca do PDF."""
+    pdf = Path(app.static_folder, "cv", f"Vinicius-Leccioli-CV-{cv}.pdf").read_bytes()
+    assert re.findall(rb"/Lang\s*\(([^)]*)\)", pdf) == [language.encode()]
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_nothing_to_confirm_is_published(client, page):
+    assert "[CONFIRMAR]" not in client.get(page).text
+
+
+def test_confirm_check_really_fails(client, monkeypatch):
+    """Prova que o teste acima pega um [CONFIRMAR] esquecido."""
+    text = {"en": "[CONFIRMAR] x", "pt": "[CONFIRMAR] x"}
+    monkeypatch.setitem(content.PROFILE, "tagline", text)
+    for page in PAGES:
+        with pytest.raises(AssertionError):
+            test_nothing_to_confirm_is_published(client, page)
+
+
+def test_project_cards_enter_in_sequence(client):
+    cards = re.findall(r'<article class="project[^>]*--i: (\d+)', client.get("/").text)
+    assert [int(position) for position in cards] == list(range(len(content.PROJECTS)))
+
+
+def test_labels_are_translated(client):
+    html = client.get("/pt/").text
+    assert "<li>Totem</li>" in html and "<li>Pagamentos</li>" in html
+    assert "<li>Kiosk</li>" not in html and "<li>Payments</li>" not in html
+
+
+@pytest.mark.parametrize("page", [*PAGES, "/404.html"])
+def test_accessibility_basics(client, page):
+    html = client.get(page).text
+    images = re.findall(r"<img[^>]*>", html)
+    assert all(re.search(r'alt="[^"]+"', image) for image in images)
+
+    levels = [int(level) for level in re.findall(r"<h([1-6])", html)]
+    assert levels.count(1) == 1
+    for before, after in zip(levels, levels[1:]):
+        assert after <= before + 1, "a hierarquia de títulos pulou um nível"
+
+
+def contrast(first, second):
+    """Razão de contraste da WCAG entre duas cores #rrggbb (de 1 a 21)."""
+
+    def luminance(color):
+        channels = [int(color[i : i + 2], 16) / 255 for i in (1, 3, 5)]
+        r, g, b = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+    light, dark = sorted((luminance(first), luminance(second)), reverse=True)
+    return (light + 0.05) / (dark + 0.05)
+
+
+@pytest.mark.parametrize(
+    "text, background",
+    [("ink", "bg"), ("ink", "roll"), ("ink", "surface"), ("muted", "bg"), ("muted", "surface"),
+     ("cancel", "bg"), ("cancel", "roll"), ("cancel", "surface"), ("enter", "bg"), ("bg", "enter")],
+)
+def test_colors_are_readable(text, background):
+    css = Path(app.static_folder, "css", "style.css").read_text(encoding="utf-8")
+    colors = dict(re.findall(r"--([\w-]+): (#[0-9a-f]{6});", css))
+    assert contrast(colors[text], colors[background]) >= 4.5
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_trips_say_what_they_were(client, page):
+    html = client.get(page).text
+    lang = "pt" if page == "/pt/" else "en"
+    for trip in content.TRIPS:
+        assert translate(trip["what"], lang) in html

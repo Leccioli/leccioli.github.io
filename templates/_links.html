@@ -1,0 +1,9 @@
+{# Recebe "links" de quem inclui. visible() tira os rascunhos. #}
+{% set shown = visible(links or []) %}
+{% if shown %}
+<ul role="list" class="links">
+  {% for link in shown %}
+  <li><a href="{{ link.url }}">{{ t(link.label) }}</a>{% if link.draft %} <span class="draft">{{ t(ui.draft) }}</span>{% endif %}</li>
+  {% endfor %}
+</ul>
+{% endif %}

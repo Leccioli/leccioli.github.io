@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}{{ t(study.title) }} | {{ profile.name }}{% endblock %}
+{% block description %}{{ t(study.summary) }}{% endblock %}
+
+{% block main %}
+<article class="study">
+  <p><a href="{{ url_for('home', lang=lang) }}#projects">{{ t(ui.back) }}</a></p>
+  {% if study.draft %}<p><span class="draft">{{ t(ui.draft) }}</span></p>{% endif %}
+  <h1>{{ t(study.title) }}</h1>
+  <p class="focus">{{ t(study.summary) }}</p>
+  <p class="meta">{{ period({"start": study.date, "end": study.date}) }}. {% for tag in study.tags %}{{ t(tag) }}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+  {% for section in study.sections %}
+  <section>
+    <h2>{{ t(section.title) }}</h2>
+    {% for paragraph in section.paragraphs %}<p>{{ t(paragraph) }}</p>{% endfor %}
+  </section>
+  {% endfor %}
+</article>
+{% endblock %}

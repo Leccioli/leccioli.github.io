@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="{{ 'pt-BR' if lang == 'pt' else 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ profile.name }} | {{ t(profile.role) }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ t(profile.role) }}. {{ t(profile.focus) }}.{% endblock %}">
+  <meta property="og:title" content="{{ self.title() }}">
+  <meta property="og:description" content="{{ self.description() }}">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="{{ site_url }}{{ language_urls[lang] }}">
+  <link rel="alternate" hreflang="en" href="{{ site_url }}{{ language_urls.en }}">
+  <link rel="alternate" hreflang="pt-BR" href="{{ site_url }}{{ language_urls.pt }}">
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% for name in ("header", "filters", "more", "reveal", "trail") %}
+  <script src="{{ url_for('static', filename='js/' ~ name ~ '.js') }}" defer></script>
+  {% endfor %}
+</head>
+<body>
+  <a class="skip" href="#main">{{ t(ui.skip) }}</a>
+  <header class="topbar">
+    {% set home_url = url_for('home', lang=lang) %}
+    <a class="brand" href="{{ home_url }}">{{ profile.name }}</a>
+    {# No celular os links ficam atrás deste botão. Sem JavaScript, ele não aparece e os links ficam à vista. #}
+    <button type="button" class="menu-button" aria-expanded="false" aria-controls="sections" hidden>Menu</button>
+    <nav class="sections" id="sections" aria-label="{{ t(ui.menu) }}">
+      <a href="{{ home_url }}#projects">{{ t(ui.projects) }}</a>
+      <a href="{{ home_url }}#timeline">{{ t(ui.timeline) }}</a>
+      <a href="{{ home_url }}#achievements">{{ t(ui.achievements) }}</a>
+      <a href="{{ home_url }}#volunteering">{{ t(ui.volunteering) }}</a>
+      <a href="{{ home_url }}#contact">{{ t(ui.contact) }}</a>
+    </nav>
+    <nav class="languages" aria-label="{{ t(ui.language) }}">
+      <a href="{{ language_urls.en }}" hreflang="en" lang="en" aria-label="EN, English" {% if lang == 'en' %}aria-current="page"{% endif %}>EN</a>
+      <a href="{{ language_urls.pt }}" hreflang="pt-BR" lang="pt-BR" aria-label="PT, Português" {% if lang == 'pt' %}aria-current="page"{% endif %}>PT</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    {% block main %}{% endblock %}
+  </main>
+
+  <footer class="footer">{{ profile.name }}. {{ t(ui.footer) }}</footer>
+</body>
+</html>

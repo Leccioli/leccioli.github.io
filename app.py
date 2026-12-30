@@ -1,0 +1,87 @@
+"""Rotas do site: qual função responde a cada endereço."""
+
+from pathlib import Path
+
+from flask import Flask, abort, render_template, url_for
+
+import content
+from helpers import find_by_slug, format_period, photo_exists, sort_timeline, translate
+
+app = Flask(__name__)
+
+
+def visible(items):
+    """Esconde rascunhos (draft=True). Com --debug eles aparecem, com um selo."""
+    return [item for item in items if app.debug or not item.get("draft")]
+
+
+def cv_url(lang):
+    """Endereço do CV naquele idioma, ou None enquanto o PDF não existir."""
+    name = content.PROFILE["cv"][lang]
+    if Path(app.static_folder, "cv", name).is_file():
+        return url_for("static", filename=f"cv/{name}")
+    return None
+
+
+def page_context(lang):
+    """Tudo que qualquer página precisa, já no idioma certo."""
+
+    def t(value):
+        return translate(value, lang)
+
+    def period(item):
+        return format_period(item["start"], item["end"], lang)
+
+    return {
+        "lang": lang,
+        "t": t,
+        "period": period,
+        "visible": visible,
+        "ui": content.UI,
+        "profile": content.PROFILE,
+        "cv_url": cv_url(lang),
+        "site_url": content.SITE_URL,
+        "has_photo": lambda name: photo_exists(app.static_folder, name),
+        # Páginas com tradução trocam este valor pelo próprio endereço.
+        "language_urls": {code: url_for("home", lang=code) for code in ("en", "pt")},
+    }
+
+
+# Duas rotas, uma função: "defaults" diz qual idioma cada endereço representa.
+@app.route("/", defaults={"lang": "en"})
+@app.route("/pt/", defaults={"lang": "pt"})
+def home(lang):
+    return render_template(
+        "home.html",
+        **page_context(lang),
+        trips=content.TRIPS,
+        projects=visible(content.PROJECTS),
+        case_studies=visible(content.CASE_STUDIES),
+        timeline=sort_timeline(visible(content.TIMELINE)),
+        categories=content.CATEGORIES,
+        certifications=visible(content.CERTIFICATIONS),
+        highlights=visible(content.HIGHLIGHTS),
+        awards=visible(content.AWARDS),
+        volunteering=visible(content.VOLUNTEERING),
+    )
+
+
+# <slug> é uma parte variável do endereço: ela chega como argumento da função.
+@app.route("/case-studies/<slug>/", defaults={"lang": "en"})
+@app.route("/pt/case-studies/<slug>/", defaults={"lang": "pt"})
+def case_study(slug, lang):
+    study = find_by_slug(visible(content.CASE_STUDIES), slug)
+    if study is None:
+        abort(404)
+
+    context = page_context(lang)
+    context["language_urls"] = {
+        code: url_for("case_study", slug=slug, lang=code) for code in ("en", "pt")
+    }
+    return render_template("case_study.html", **context, study=study)
+
+
+# O GitHub Pages mostra este arquivo quando o endereço não existe.
+@app.route("/404.html")
+def not_found():
+    return render_template("404.html", **page_context("en"))

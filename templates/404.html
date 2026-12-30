@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ t(ui.not_found) }} | {{ profile.name }}{% endblock %}
+{% block main %}
+<section class="study">
+  <h1>{{ t(ui.not_found) }}</h1>
+  <p class="focus">{{ t(ui.not_found_text) }}</p>
+  <p><a href="{{ url_for('home', lang=lang) }}">{{ t(ui.go_home) }}</a></p>
+</section>
+{% endblock %}
