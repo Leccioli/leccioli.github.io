@@ -1,5 +1,6 @@
 """Regras que o site precisa cumprir antes de ir ao ar. Uso: python -m pytest"""
 
+import json
 import re
 from pathlib import Path
 
@@ -248,3 +249,16 @@ def test_other_sites_open_in_a_new_tab(client, page, lang):
         opens_new = 'target="_blank"' in attributes
         assert opens_new == ('href="http' in attributes), attributes
         assert opens_new == (notice in text), text
+
+
+@pytest.mark.parametrize("page, lang", [("/", "en"), ("/pt/", "pt")])
+def test_google_knows_who_the_page_is_about(client, page, lang):
+    html = client.get(page).text
+    data = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)[1])
+    assert data["@type"] == "ProfilePage"
+    assert data["url"] == content.SITE_URL + page
+    person = data["mainEntity"]
+    assert person["name"] == content.PROFILE["name"]
+    assert person["jobTitle"] == translate(content.PROFILE["role"], lang)
+    assert {"LinkedIn", "GitHub"} <= {link["label"] for link in content.PROFILE["links"] if link["url"] in person["sameAs"]}
+    assert client.get(person["image"].removeprefix(content.SITE_URL)).status_code == 200

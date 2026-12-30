@@ -2,6 +2,9 @@
 
 {# "in" anima ao carregar. "reveal" anima quando o bloco aparece na tela.
    --i é a posição do item no grupo: cada um espera um pouco mais que o anterior. #}
+{# Para o Google: diz que a página é o perfil de uma pessoa. Não aparece na tela. #}
+{% block head %}<script type="application/ld+json">{{ profile_data | tojson }}</script>{% endblock %}
+
 {% block main %}
 <section class="hero">
   <div class="hero-text">

@@ -11,6 +11,26 @@
   font-display: swap;
 }
 
+/* Letras provisórias, já instaladas no aparelho, na largura das definitivas.
+   Sem isso, o texto muda de tamanho quando a fonte chega e a página "pula". */
+@font-face {
+  font-family: "Martian Mono provisoria";
+  src: local("Courier New"), local("Roboto Mono"), local("Droid Sans Mono"), local("Menlo");
+  size-adjust: 116.65%;
+}
+@font-face {
+  font-family: "Atkinson provisoria";
+  src: local("Arial"), local("Roboto"), local("Helvetica Neue");
+  font-weight: 100 500;
+  size-adjust: 98.7%;
+}
+@font-face {
+  font-family: "Atkinson provisoria";
+  src: local("Arial Bold"), local("Roboto Bold"), local("Helvetica Neue Bold");
+  font-weight: 600 900;
+  size-adjust: 98.8%;
+}
+
 /* Identidade "Bobina": o comprovante da maquininha.
    Amarelo só no topo e no contato. Letra de máquina só em títulos, datas e números. */
 :root {
@@ -27,8 +47,8 @@
   --international: var(--cancel);
   --accent: var(--cancel);
   --trail: var(--cancel);
-  --display: "Martian Mono", ui-monospace, monospace;
-  --body: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --display: "Martian Mono", "Martian Mono provisoria", ui-monospace, monospace;
+  --body: "Atkinson Hyperlegible Next", "Atkinson provisoria", system-ui, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 

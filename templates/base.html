@@ -23,10 +23,14 @@
   <link rel="alternate" hreflang="en" href="{{ site_url }}{{ language_urls.en }}">
   <link rel="alternate" hreflang="pt-BR" href="{{ site_url }}{{ language_urls.pt }}">
   <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
+  {% for font in ("martian-mono", "atkinson-hyperlegible-next") %}
+  <link rel="preload" href="{{ url_for('static', filename='fonts/' ~ font ~ '.woff2') }}" as="font" type="font/woff2" crossorigin>
+  {% endfor %}
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
   {% for name in ("header", "filters", "more", "reveal", "trail") %}
   <script src="{{ url_for('static', filename='js/' ~ name ~ '.js') }}" defer></script>
   {% endfor %}
+  {% block head %}{% endblock %}
 </head>
 <body>
   <a class="skip" href="#main">{{ t(ui.skip) }}</a>

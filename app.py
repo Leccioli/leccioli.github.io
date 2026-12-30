@@ -28,6 +28,29 @@ def both_languages(endpoint, **values):
     return {code: url_for(endpoint, lang=code, **values) for code in ("en", "pt")}
 
 
+def profile_data(lang):
+    """Dados estruturados (schema.org): ligam o nome ao site, ao LinkedIn e ao GitHub."""
+    profile = content.PROFILE
+    page_url = content.SITE_URL + url_for("home", lang=lang)
+    photo = url_for("static", filename=f"img/{profile['photo']}")
+    return {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": page_url,
+        "inLanguage": "pt-BR" if lang == "pt" else "en",
+        "mainEntity": {
+            "@type": "Person",
+            "name": profile["name"],
+            "jobTitle": translate(profile["role"], lang),
+            "description": translate(profile["focus"], lang),
+            "image": content.SITE_URL + photo,
+            "url": content.SITE_URL + "/",
+            "worksFor": {"@type": "Organization", "name": "TOTVS"},
+            "sameAs": [link["url"] for link in profile["links"] if link["url"].startswith("https")],
+        },
+    }
+
+
 def page_context(lang):
     """Tudo que qualquer página precisa, já no idioma certo."""
 
@@ -59,6 +82,7 @@ def home(lang):
     return render_template(
         "home.html",
         **page_context(lang),
+        profile_data=profile_data(lang),
         trips=content.TRIPS,
         projects=visible(content.PROJECTS),
         skills=content.SKILLS,

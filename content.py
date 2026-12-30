@@ -217,10 +217,10 @@ PROJECTS = [
         },
         "points": [
             {
-                "en": "Cannot send data over the network: its Content Security Policy blocks "
-                      "requests made by the page.",
-                "pt": "Não envia dados pela rede: a política de segurança da página (CSP) "
-                      "bloqueia as requisições.",
+                "en": "Does not send your data over the network: its Content Security Policy "
+                      "blocks background requests and form submissions.",
+                "pt": "Não envia seus dados pela rede: a política de segurança da página (CSP) "
+                      "bloqueia requisições em segundo plano e envio de formulários.",
             },
             {
                 "en": "Compares card statements (PDF or CSV) with your records, all on the device.",
@@ -554,6 +554,10 @@ TIMELINE = [
         "title": "HaifaTeenTech",
         "org": {"en": "Haifa, Israel", "pt": "Haifa, Israel"},
         "photo": "2019-haifa-teentech.webp",
+        "photo_caption": {
+            "en": "With participants at HaifaTeenTech 2019",
+            "pt": "Com participantes do HaifaTeenTech 2019",
+        },
         "points": [
             {
                 "en": "International competition for young entrepreneurs.",

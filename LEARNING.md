@@ -233,3 +233,11 @@ Em `skill.items`, o Jinja encontra o método `items()` do dicionário antes da c
 ### Link em nova aba precisa avisar
 `target="_blank"` abre outra aba. Quem usa leitor de tela não vê isso acontecer, então o link diz "(abre em nova aba)" em um texto escondido, e a seta avisa quem enxerga.
 O `rel="noopener"` impede que o outro site controle a aba do meu.
+
+### A letra provisória precisa ter a mesma largura
+Enquanto a fonte baixa, o navegador usa outra. A dos títulos era uns 17% mais estreita, então o texto mudava de linha quando a definitiva chegava.
+O `size-adjust` estica a provisória, e o `preload` pede as fontes antes de o navegador ler o CSS. Essa medida de "pulo" se chama CLS, e o Google considera bom até 0,1.
+
+### Dados estruturados
+O bloco `application/ld+json` descreve a página para o Google: é o perfil de uma pessoa, com este nome e estes links.
+O `tojson` do Jinja transforma o dicionário do Python em JSON e troca caracteres perigosos, como o `<`.
